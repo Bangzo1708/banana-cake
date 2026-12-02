@@ -1,15 +1,26 @@
+// One Pound, One Perfect Banana Cake — round 2 entry.
+// Writes the recipe text to <OUTPUT_DIR>/entry.txt (default /output).
+// Deterministic: no network, no clock, no randomness.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One Pound, One Perfect Banana Cake — a complete classic recipe using
-// one pound (454 g) each of flour, butter, sugar, eggs and very ripe
-// bananas. Written to /output/entry.txt (or $OUTPUT_DIR/entry.txt).
-const recipe = `Use 1 lb (454 g) each of plain flour, soft butter, caster sugar, eggs (about 9), and very ripe bananas, mashed. Heat the oven to 170°C and line a 9 in (23 cm) tin. Cream butter and sugar 4-5 minutes until pale, beat in eggs one at a time, then fold in flour and mashed bananas. Bake 60-70 minutes until golden; a skewer comes out clean and the top springs back. Cool 15 minutes in the tin. The crumb is moist, tender and buttery, the kitchen smells of warm banana, and every bite tastes of ripe banana.
+const RECIPE = `ONE POUND, ONE PERFECT BANANA CAKE — CARAMELISED BANANAS
 
-Variations: add 1 cup dark chocolate chips; or swap half the sugar for brown sugar and add a pinch of cinnamon for a spiced, toffee-like loaf.
+Heat the oven to 170C (325F). Butter and line a 23cm loaf tin. Fry 1 lb (454g) very ripe sliced bananas in 2 tbsp butter and 2 tbsp sugar, 3 minutes, until golden and syrupy. Mash half; keep half sliced.
 
-Tips: (1) Use black-flecked, soft bananas - under-ripe fruit makes a dry, bland cake. (2) Do not over-mix once flour is in, or the crumb turns tough; stop as soon as no flour shows. (3) Check at 55 minutes; tent with foil if the top browns too fast, so it rises evenly instead of sinking.`;
+Cream 1 lb (454g) soft butter with 1 lb (454g) sugar for 5 minutes until pale. Beat in 1 lb (454g) eggs (about 8), one at a time. Fold in 1 lb (454g) self-raising flour, 1 tsp baking powder and the mashed bananas, then spoon the slices in last.
+
+Bake 60-70 minutes until deep amber and a skewer comes out clean. Cool 15 minutes in the tin. Every bite is sticky-sweet banana, buttery and warm.
+
+VARIATIONS: Stir in 100g toasted pecans for crunch. Add 1 tsp cinnamon and a pinch of nutmeg for a spiced crumb.
+
+TIPS: (1) Fry the bananas first — heat turns their starch to sugar, so the flavour comes through. (2) Fold, never beat, the flour in: a gentle hand keeps the crumb moist. (3) Tent the top with foil if it browns too fast.`;
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
+// Gate check: the entry must be UTF-8 text of 1 to 1000 characters.
+const charCount = [...RECIPE].length;
+if (charCount < 1 || charCount > 1000) {
+  throw new Error(`entry is ${charCount} characters, outside the 1-1000 gate`);
+}
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), recipe, "utf8");
+writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
